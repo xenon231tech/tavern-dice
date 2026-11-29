@@ -177,14 +177,17 @@ function showRoll(r) {
 }
 
 /* ---------- Adena ---------- */
-function adena() {
-  if (!window.adena) throw new Error('Adena wallet not found. Install it from adena.app and reload.');
+// NOTE: the helper must NOT be named `adena` — the Adena extension injects
+// its own `window.adena` object, which overwrites a global function of the
+// same name and makes `adena()` throw "adena is not a function".
+function getAdena() {
+  if (!window.adena || typeof window.adena.DoContract !== 'function') throw new Error('Adena wallet not found. Install it from adena.app and reload.');
   return window.adena;
 }
 
 async function connectWallet() {
   try {
-    const a = adena();
+    const a = getAdena();
     await a.AddEstablish('Tavern Dice');
     const res = await a.GetAccount();
     if (res.status !== 'success' || !res.data) throw new Error(res.message || 'Could not read Adena account.');
@@ -209,7 +212,7 @@ async function connectWallet() {
 }
 
 async function doContract(func, args, sendUgnot) {
-  const a = adena();
+  const a = getAdena();
   if (!account) throw new Error('Connect Adena first.');
   const res = await a.DoContract({
     messages: [{
