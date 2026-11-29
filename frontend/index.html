@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tavern Dice — On-chain dice on Gno.land testnet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="sign">
+    <div class="sign-title">🎲 Tavern Dice</div>
+    <div class="sign-sub">Two dice. One roll. The house always remembers.</div>
+  </div>
+  <div class="wallet-box">
+    <button id="connectBtn" class="btn btn-gold">Connect Adena</button>
+    <div id="walletInfo" class="wallet-info hidden">
+      <div id="walletAddr" class="addr"></div>
+      <div id="walletBal" class="bal"></div>
+      <div id="walletNet" class="net"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="card table-card">
+    <div class="dice-row" id="diceRow">
+      <div class="die" id="die1"><span class="pip"></span></div>
+      <div class="die" id="die2"><span class="pip"></span></div>
+    </div>
+    <div id="rollResult" class="roll-result">Place a bet and roll the bones.</div>
+    <div id="txStatus" class="tx-status"></div>
+
+    <div class="pred-row">
+      <button class="pred-btn" data-pred="0">
+        <span class="pred-name">Under 7</span>
+        <span class="pred-detail">Sum 2–6 · pays 1.9×</span>
+      </button>
+      <button class="pred-btn" data-pred="1">
+        <span class="pred-name">Over 7</span>
+        <span class="pred-detail">Sum 8–12 · pays 1.9×</span>
+      </button>
+      <button class="pred-btn" data-pred="2">
+        <span class="pred-name">Lucky 7</span>
+        <span class="pred-detail">Sum exactly 7 · pays 5×</span>
+      </button>
+    </div>
+
+    <div class="bet-row">
+      <span class="bet-label">Bet (GNOT):</span>
+      <button class="chip" data-amount="1000">0.001</button>
+      <button class="chip" data-amount="10000">0.01</button>
+      <button class="chip" data-amount="50000">0.05</button>
+      <button class="chip" data-amount="100000">0.1</button>
+      <input id="betInput" type="number" min="0.001" max="0.1" step="0.001" value="0.01" aria-label="Custom bet amount in GNOT">
+    </div>
+
+    <button id="rollBtn" class="btn btn-big">🎲 Roll the Bones</button>
+    <div class="hint" id="rollHint">Connect Adena (Onyx testnet) to bet. Testnet GNOT only — play money.</div>
+
+    <div class="stats-grid">
+      <div class="stat"><span class="stat-num" id="statBankroll">—</span><span class="stat-cap">House bankroll (GNOT)</span></div>
+      <div class="stat"><span class="stat-num" id="statBets">—</span><span class="stat-cap">Bets placed</span></div>
+      <div class="stat"><span class="stat-num" id="statWagered">—</span><span class="stat-cap">Total wagered (GNOT)</span></div>
+      <div class="stat"><span class="stat-num" id="statPaid">—</span><span class="stat-cap">Total paid out (GNOT)</span></div>
+      <div class="stat"><span class="stat-num" id="statWins">—</span><span class="stat-cap">Winning rolls</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🍺 Recent rolls</h2>
+    <table class="rolls-table">
+      <thead><tr><th>Player</th><th>Dice</th><th>Sum</th><th>Bet</th><th>Prediction</th><th>Payout</th></tr></thead>
+      <tbody id="rollsBody"><tr><td colspan="6">Loading…</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>🏆 Leaderboard — top 10 by profit</h2>
+    <table class="rolls-table">
+      <thead><tr><th>#</th><th>Player</th><th>Profit (GNOT)</th><th>Bets</th></tr></thead>
+      <tbody id="leaderBody"><tr><td colspan="4">Loading…</td></tr></tbody>
+    </table>
+  </section>
+
+  <section class="card house-card">
+    <h2>🏠 The House</h2>
+    <p>Anyone can top up the house bankroll. The first funder becomes the keeper and can withdraw — always leaving a 1,000,000 ugnot reserve in the realm.</p>
+    <div class="fund-row">
+      <input id="fundInput" type="number" min="0.01" step="0.01" value="1" aria-label="Fund amount in GNOT">
+      <button id="fundBtn" class="btn btn-gold">Add to bankroll</button>
+    </div>
+    <p class="small">Realm: <a id="realmLink" href="#" target="_blank" rel="noopener"></a></p>
+  </section>
+
+  <section class="card">
+    <h2>🎲 How the dice roll</h2>
+    <p>The roll seed is SHA-256 over the current block height, the roll sequence number, the bettor's address, and the previous roll's hash (chained). It is deterministic and publicly verifiable on-chain — anyone can recompute a roll from chain data — but it is <strong>not</strong> secure, provably-fair randomness: a block proposer could in theory influence it. This is a <strong>testnet demo game with play money only</strong>, not mainnet-grade gambling. No real money, no promise of returns, no financial advice.</p>
+    <p class="small">Limits: min bet 0.001 GNOT, max bet 0.1 GNOT. Worst-case payout per roll is capped at ¼ of the bankroll.</p>
+    <p class="small">Faucet for testnet GNOT: <a href="https://faucet.gno.land" target="_blank" rel="noopener">faucet.gno.land</a> (Onyx testnet) · Adena wallet: <a href="https://adena.app" target="_blank" rel="noopener">adena.app</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>Tavern Dice — built for the Gnome Tavern Hackathon · Gno.land testnet (Onyx) only · Play money, no real value.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
