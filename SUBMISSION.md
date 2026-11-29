@@ -14,8 +14,10 @@ Adena wallet.
 - Realm path: `gno.land/r/g1wxpdsh7kt77eg4pm4wc2jx9lm5q5afnx6y053r/tavern_dice`
 - gnoweb (testnet, after deploy): https://latest.testnets.gno.land/r/g1wxpdsh7kt77eg4pm4wc2jx9lm5q5afnx6y053r/tavern_dice
 - Repo: https://github.com/xenon231tech/tavern-dice
-- Demo video: ≤ 3 min screen recording (to be recorded — shows local
-  gnodev play + frontend; testnet play after deploy)
+- Demo video: `docs/demo-video.mp4` — 1 min 18 s, 1920×1080, H.264 + AAC,
+  English narration. Shows the live testnet gnoweb realm page + frontend
+  reading live chain state, and a real local gnodev roll (Fund + PlaceBet)
+  settled on chain. Not uploaded anywhere yet.
 
 ## What was built
 
@@ -80,8 +82,8 @@ README). Balance/qeval queries already work via `curl`.
   live leaderboard — playable in under a minute with a faucet + Adena.
 - **Creativity (20%)**: a tavern dice table as a Gno realm; the house is
   community-funded (first funder becomes keeper).
-- **Docs/demo (20%)**: README + this note + screenshots; demo video still
-  to record (after testnet deploy so it shows the live chain).
+- **Docs/demo (20%)**: README + this note + screenshots + demo video
+  (`docs/demo-video.mp4`, 1:18, shows the live chain).
 
 ## Honesty notes
 
